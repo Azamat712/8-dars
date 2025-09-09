@@ -1,0 +1,283 @@
+:root{
+  --blue: #458FF6;
+  --text: #1F1534;
+  --muted: #7D7987;
+  --container: 1200px;
+}
+
+*{ box-sizing: border-box; }
+html,body{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family:"Mulish", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:#fff;
+  line-height:1.6;
+}
+
+/* ===== Layout helpers ===== */
+.container{
+  width:min(100%, var(--container));
+  margin-inline:auto;
+  padding-inline:24px;
+}
+
+.site-header{
+  position:sticky; top:0; 
+  background:#fff;
+  z-index:10;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:28px 0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+
+.brand-mark{
+  display:grid;
+  place-items:center;
+  width:44px; height:44px;
+  background:var(--blue);
+  color:#fff;
+  border-radius:50%;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.brand-text{
+  font-weight:700;
+  font-size:22px;
+  color:#1F1534;
+}
+
+.menu{
+  display:flex;
+  gap:36px;
+}
+
+.menu-link{
+  font-weight:600;
+  font-size:16px;
+  text-decoration:none;
+  color:#7D7987;
+  transition:opacity .2s ease, color .2s ease;
+}
+
+.menu-link:hover{ color:#1F1534; }
+
+
+.hero{
+  padding:48px 0 72px;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items:center;
+  gap:32px;
+}
+
+.hero-title{
+  margin:0 0 18px;
+  font-size:56px;
+  line-height:1.15;
+  letter-spacing:.2px;
+  font-weight:800;
+}
+
+.hero-desc{
+  margin:0 0 36px;
+  font-size:18px;
+  color:var(--muted);
+}
+
+.btn-primary{
+  display:inline-block;
+  background-color: darkviolet;
+  color:#fff;
+  text-decoration:none;
+  padding:16px 32px;
+  border-radius:56px;
+  font-weight:700;
+  font-size:16px;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease;
+  box-shadow: 0 10px 24px rgba(69,143,246,.25);
+}
+
+.btn-primary:hover{
+  background-color: #458FF6;
+}
+
+.hero-art{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.hero-art img{
+  width:100%;
+  max-width:620px;
+  height:auto;
+  display:block;
+  user-select:none;
+}
+
+@media (max-width: 1024px){
+  .hero-title{ font-size:48px; }
+  .menu{ gap:24px; }
+}
+
+@media (max-width: 880px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    text-align:left;
+  }
+  .hero-art{
+    justify-content:center;
+    order:2;
+    margin-top:20px;
+  }
+}
+
+@media (max-width: 520px){
+  .brand-text{ font-size:20px; }
+  .brand-mark{ width:40px; height:40px; }
+  .menu{ display:none; } /* mobilda oddiylik uchun yashirdik */
+  .hero-title{ font-size:38px; }
+  .hero-desc{ font-size:16px; }
+  .btn-primary{ padding:14px 26px; }
+}
+/* ===== Sections ===== */
+.section-title{
+  text-align:center;
+  font-size:36px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+
+.section-desc{
+  text-align:center;
+  color:var(--muted);
+  font-size:18px;
+  max-width:720px;
+  margin:0 auto 56px;
+  line-height:1.6;
+}
+
+/* ===== Services ===== */
+.services{
+  padding:80px 0;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap:32px;
+  margin-bottom:48px;
+}
+
+.service-card{
+  background:#f9f9f9;
+  border-radius:20px;
+  padding:40px 28px;
+  text-align:left;
+  transition:all .25s ease;
+}
+
+.service-card img{
+  width:72px;
+  height:auto;
+  margin-bottom:20px;
+}
+
+.service-card h3{
+  margin:0 0 12px;
+  font-size:20px;
+  font-weight:700;
+  color:var(--text);
+}
+
+.service-card p{
+  margin:0;
+  font-size:16px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.service-card:hover{
+  background-color: #458FF6;
+}
+
+.service-card.active{
+  background:var(--blue);
+  color:#fff;
+}
+
+.service-card.active h3,
+.service-card.active p{
+  color:#fff;
+}
+
+.center{
+  text-align:center;
+}
+
+.btn-outline{
+  display:inline-block;
+  background:#fff;
+  border:1.5px solid var(--blue);
+  color:var(--blue);
+  text-decoration:none;
+  padding:14px 34px;
+  border-radius:56px;
+  font-weight:700;
+  font-size:16px;
+  transition: all .2s ease;
+}
+
+.btn-outline:hover{
+  background:var(--blue);
+  color:#fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(69,143,246,0.25);
+}
+.providers{
+  padding:100px 0;
+}
+
+.providers-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:48px;
+}
+
+.providers-art img{
+  width:100%;
+  max-width:520px;
+  height:auto;
+  display:block;
+}
+
+.providers-text{
+  text-align:left;
+}
+
+.section-title.left{
+  text-align:left;
+}
+
+.section-desc.left{
+  text-align:left;
+  margin:0 0 32px;
+}
